@@ -20,6 +20,7 @@ A notes/reminders app organized on a whiteboard-style weekly board, with Google 
   - Reminders for notes with a time, at their time or 10, 15, 30 or 60 minutes before.
   - A daily summary of the day's pending notes, at a time of your choice (07:00 by default).
   - Done, deleted or rescheduled notes aren't reminded at their old time, and a reminder that would arrive over an hour late is dropped.
+- Public privacy policy and terms of service (`/privacy`, `/terms`, in English and Spanish), linked from the sign in screen and the profile's footer.
 - Account deletion from the profile (confirmed by typing your email): deletes the account and everything in it, and revokes Stickly's access to your Google account. Events already synced to Google Calendar stay in your calendar.
 
 ## Architecture

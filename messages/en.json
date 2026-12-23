@@ -51,7 +51,7 @@
     "tagline": "Your week, organized like a corkboard full of sticky notes.",
     "featureBoard": "Drop notes on a weekly, whiteboard-style board",
     "featureDrag": "Drag and reorder them across days in seconds",
-    "featureCalendar": "Sync any note straight to Google Calendar",
+    "featureCalendar": "Sync the notes you choose to Google Calendar. Stickly only manages those events and never reads your calendar",
     "featureDrafts": "Keep up to 10 undated drafts and drop them on a day later",
     "featureChat": "Ask the assistant to create notes or tell you what's left",
     "featureWhatsApp": "Do the same from WhatsApp once you link your number",
@@ -63,7 +63,8 @@
     "signInWithPassword": "Sign in with password",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "acceptTerms": "By continuing you accept the <terms>Terms of service</terms> and the <privacy>Privacy policy</privacy>."
   },
   "profile": {
     "backToBoard": "Back to board",
@@ -214,7 +215,9 @@
   },
   "metadata": {
     "description": "Your week as a board of sticky notes: drag them between days, keep drafts, sync with Google Calendar and add reminders from a chat or WhatsApp.",
-    "profileTitle": "Profile"
+    "profileTitle": "Profile",
+    "privacyTitle": "Privacy policy",
+    "termsTitle": "Terms of service"
   },
   "notifications": {
     "testTitle": "Stickly",
@@ -224,5 +227,15 @@
     "startsInHours": "{hours, plural, one {In # hour} other {In # hours}} · {time}",
     "digestTitle": "{count, plural, one {# note today} other {# notes today}}",
     "digestMore": "and {count} more"
+  },
+  "legal": {
+    "backToApp": "Back to Stickly",
+    "lastUpdated": "Last updated: {date}"
+  },
+  "footer": {
+    "label": "Site links",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
   }
 }

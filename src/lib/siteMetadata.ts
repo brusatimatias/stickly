@@ -43,3 +43,9 @@ export function getThemeColor(theme: Theme | null) {
     { media: "(prefers-color-scheme: dark)", color: THEME_BACKGROUNDS.dark },
   ];
 }
+
+/** Where users can reach the maintainer, shown in the legal pages and the footer. */
+export const CONTACT_EMAIL = "mformento8@gmail.com";
+
+/** The public source code, linked from the footer. */
+export const REPOSITORY_URL = "https://github.com/brusatimatias/stickly";
