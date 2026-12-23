@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { CSSProperties } from "react";
 import { signIn } from "@/auth";
 import CredentialsSignInForm from "@/components/auth/CredentialsSignInForm";
 import FeatureList from "@/components/auth/FeatureList";
 import FoldedCorner from "@/components/board/FoldedCorner";
+import { FOCUS_RING } from "@/components/focusRing";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import SiteFooter from "@/components/SiteFooter";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -24,6 +26,8 @@ const STICKER_PALETTE = [
 const STICKER_SIZE = "h-[7.2rem] w-[7.2rem] sm:h-36 sm:w-36";
 
 const STICKER_COUNT = 14;
+
+const LEGAL_LINK_CLASS = `rounded-sm underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100 ${FOCUS_RING}`;
 
 function randomItem<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)];
@@ -143,6 +147,22 @@ export default async function SignInScreen() {
         </div>
 
         <CredentialsSignInForm />
+
+        {/* Covers both ways in: Google and email. */}
+        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          {t.rich("acceptTerms", {
+            terms: (chunks) => (
+              <Link href="/terms" className={LEGAL_LINK_CLASS}>
+                {chunks}
+              </Link>
+            ),
+            privacy: (chunks) => (
+              <Link href="/privacy" className={LEGAL_LINK_CLASS}>
+                {chunks}
+              </Link>
+            ),
+          })}
+        </p>
       </div>
 
       {/* In the bottom padding, over the stickers. */}

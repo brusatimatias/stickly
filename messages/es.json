@@ -51,7 +51,7 @@
     "tagline": "Tu semana, organizada como un corcho lleno de notas adhesivas.",
     "featureBoard": "Colocá notas en un tablero semanal estilo pizarra",
     "featureDrag": "Arrastralas y reordenalas entre días en segundos",
-    "featureCalendar": "Sincronizá cualquier nota directo a Google Calendar",
+    "featureCalendar": "Sincronizá con Google Calendar las notas que elijas. Stickly solo maneja esos eventos y nunca lee tu calendario",
     "featureDrafts": "Guardá hasta 10 borradores sin fecha y ubicalos en un día después",
     "featureChat": "Pedile al asistente que cree notas o te diga qué te queda",
     "featureWhatsApp": "Hacé lo mismo desde WhatsApp al vincular tu número",
@@ -63,7 +63,8 @@
     "signInWithPassword": "Iniciar sesión con contraseña",
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "acceptTerms": "Al continuar aceptás los <terms>Términos y condiciones</terms> y la <privacy>Política de privacidad</privacy>."
   },
   "profile": {
     "backToBoard": "Volver al tablero",
