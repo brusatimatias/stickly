@@ -72,15 +72,19 @@ export function LegalList({ children }: { children: ReactNode }) {
   return <ul className="flex list-disc flex-col gap-1.5 pl-5 marker:text-amber-500">{children}</ul>;
 }
 
-/** An inline link in a legal page; external ones open in a new tab. */
+/** An inline link in a legal page: another page of the app, or an external one (new tab) or mailto:. */
 export function LegalLink({ href, children }: { href: string; children: ReactNode }) {
+  const className = `font-medium text-amber-700 underline underline-offset-2 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 ${FOCUS_RING}`;
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={className}>
+        {children}
+      </Link>
+    );
+  }
   const isExternal = href.startsWith("http");
   return (
-    <a
-      href={href}
-      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`font-medium text-amber-700 underline underline-offset-2 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 ${FOCUS_RING}`}
-    >
+    <a href={href} {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={className}>
       {children}
     </a>
   );

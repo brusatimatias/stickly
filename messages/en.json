@@ -215,7 +215,8 @@
   "metadata": {
     "description": "Your week as a board of sticky notes: drag them between days, keep drafts, sync with Google Calendar and add reminders from a chat or WhatsApp.",
     "profileTitle": "Profile",
-    "privacyTitle": "Privacy policy"
+    "privacyTitle": "Privacy policy",
+    "termsTitle": "Terms of service"
   },
   "notifications": {
     "testTitle": "Stickly",

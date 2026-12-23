@@ -215,7 +215,8 @@
   "metadata": {
     "description": "Tu semana como un tablero de notas adhesivas: arrastralas entre días, guardá borradores, sincronizá con Google Calendar y agregá recordatorios desde un chat o WhatsApp.",
     "profileTitle": "Perfil",
-    "privacyTitle": "Política de privacidad"
+    "privacyTitle": "Política de privacidad",
+    "termsTitle": "Términos y condiciones"
   },
   "notifications": {
     "testTitle": "Stickly",
