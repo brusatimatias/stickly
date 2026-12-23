@@ -40,9 +40,14 @@ export default async function Home({
     where: { id: session.user.id },
     select: { name: true, avatarUrl: true, imageUrl: true, timeZone: true },
   });
+  // A session can outlive its user (deleted from another device): it's a
+  // signed out visitor, not an empty board where saving would fail.
+  if (!user) {
+    return <SignInScreen />;
+  }
   // Notes are stored in UTC; the board shows them (and "today", and the week's
   // boundaries) in the user's zone, which the browser keeps up to date.
-  const timeZone = await getUserTimeZone(user?.timeZone);
+  const timeZone = await getUserTimeZone(user.timeZone);
   const todayKey = getTodayInZone(timeZone, new Date());
   const { start, end } = getWeekRange(parseWeekParam(week, todayKey));
 
@@ -57,7 +62,7 @@ export default async function Home({
     getTranslations("common"),
     getLocale(),
   ]);
-  const avatarSrc = user?.avatarUrl ?? user?.imageUrl;
+  const avatarSrc = user.avatarUrl ?? user.imageUrl;
   const dateFnsLocale = locale === "es" ? es : enUS;
 
   const days = Array.from({ length: 7 }, (_, index) => {

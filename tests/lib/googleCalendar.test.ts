@@ -21,7 +21,13 @@ vi.mock("googleapis", () => ({
   },
 }));
 
-import { deleteCalendarEvent, updateCalendarEvent, withGoogleCalendar } from "@/lib/googleCalendar";
+import {
+  deleteCalendarEvent,
+  getRevocableGoogleToken,
+  revokeGoogleToken,
+  updateCalendarEvent,
+  withGoogleCalendar,
+} from "@/lib/googleCalendar";
 
 const NOW = new Date("2026-09-28T12:00:00.000Z");
 const minutesFromNow = (minutes: number) => new Date(NOW.getTime() + minutes * 60_000);
@@ -240,5 +246,51 @@ describe("updateCalendarEvent", () => {
       expect.stringContaining("couldn't update Calendar event gcal-1"),
       expect.any(Error)
     );
+  });
+});
+
+describe("getRevocableGoogleToken", () => {
+  test("prefers the refresh token, which ends the whole grant", async () => {
+    await expect(getRevocableGoogleToken("user-1")).resolves.toBe("refresh-1");
+  });
+
+  test("falls back to the access token, then to null", async () => {
+    mockTokens.getGoogleTokens.mockResolvedValue(storedTokens({ refreshToken: null }));
+    await expect(getRevocableGoogleToken("user-1")).resolves.toBe("access-1");
+
+    mockTokens.getGoogleTokens.mockResolvedValue(storedTokens({ refreshToken: null, accessToken: null }));
+    await expect(getRevocableGoogleToken("user-1")).resolves.toBeNull();
+  });
+});
+
+describe("revokeGoogleToken", () => {
+  test("posts the token to Google's revoke endpoint", async () => {
+    mockFetch.mockResolvedValue(new Response("", { status: 200 }));
+
+    await revokeGoogleToken("user-1", "refresh-1");
+
+    const [url, init] = mockFetch.mock.calls[0];
+    expect(url).toBe("https://oauth2.googleapis.com/revoke");
+    expect(init.method).toBe("POST");
+    expect(String(init.body)).toBe("token=refresh-1");
+  });
+
+  test("logs instead of throwing when Google rejects it or can't be reached", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    mockFetch.mockResolvedValueOnce(new Response('{"error":"invalid_token"}', { status: 400 }));
+    mockFetch.mockRejectedValueOnce(new Error("network down"));
+
+    await expect(revokeGoogleToken("user-1", "refresh-1")).resolves.toBeUndefined();
+    await expect(revokeGoogleToken("user-1", "refresh-1")).resolves.toBeUndefined();
+
+    expect(consoleError).toHaveBeenCalledWith(
+      expect.stringContaining("couldn't revoke the access of user user-1 (400)"),
+      expect.stringContaining("invalid_token")
+    );
+    expect(consoleError).toHaveBeenCalledWith(
+      expect.stringContaining("couldn't revoke the access of user user-1"),
+      expect.any(Error)
+    );
+    consoleError.mockRestore();
   });
 });

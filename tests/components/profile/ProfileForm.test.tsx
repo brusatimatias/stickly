@@ -15,6 +15,7 @@ vi.mock("@/app/actions/profile", () => ({
   confirmPasswordResetWithGoogle: mockConfirmWithGoogle,
 }));
 vi.mock("@/app/actions/whatsapp", () => ({ createWhatsAppLinkCode: vi.fn(), unlinkWhatsApp: vi.fn() }));
+vi.mock("@/app/actions/account", () => ({ deleteAccount: vi.fn() }));
 vi.mock("@/app/actions/push", () => ({
   savePushSubscription: vi.fn(),
   deletePushSubscription: vi.fn(),

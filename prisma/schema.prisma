@@ -68,7 +68,7 @@ model Note {
   /// note can be reminded again; the same one is never sent twice.
   reminderSentFor DateTime?
   userId          String
-  user            User      @relation(fields: [userId], references: [id])
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
 
@@ -81,7 +81,7 @@ model Note {
 model WebChatUsage {
   id        String   @id @default(cuid())
   userId    String
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
 
   @@index([userId, createdAt])
@@ -93,7 +93,7 @@ model WebChatUsage {
 /// stored, so it can be looked up by what the webhook receives.
 model WhatsAppLinkCode {
   userId    String   @id
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   codeHash  String   @unique
   expiresAt DateTime
   createdAt DateTime @default(now())
@@ -125,7 +125,7 @@ enum ChatRole {
 model WhatsAppMessage {
   id        String   @id @default(cuid())
   userId    String
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   role      ChatRole
   content   String
   createdAt DateTime @default(now())
@@ -141,7 +141,7 @@ model WhatsAppMessage {
 model PushSubscription {
   id        String   @id @default(cuid())
   userId    String
-  user      User     @relation(fields: [userId], references: [id])
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   endpoint  String   @unique
   p256dh    String
   auth      String

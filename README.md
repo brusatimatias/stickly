@@ -20,6 +20,8 @@ A notes/reminders app organized on a whiteboard-style weekly board, with Google 
   - Reminders for notes with a time, at their time or 10, 15, 30 or 60 minutes before.
   - A daily summary of the day's pending notes, at a time of your choice (07:00 by default).
   - Done, deleted or rescheduled notes aren't reminded at their old time, and a reminder that would arrive over an hour late is dropped.
+- Public privacy policy and terms of service (`/privacy`, `/terms`, in English and Spanish), linked from the sign in screen and the profile's footer.
+- Account deletion from the profile (confirmed by typing your email): deletes the account and everything in it, and revokes Stickly's access to your Google account. Events already synced to Google Calendar stay in your calendar.
 
 ## Architecture
 
@@ -184,6 +186,7 @@ See `prisma/schema.prisma`. Notable decisions:
 - Passwords are hashed with bcrypt. Login normalizes emails and compares against a dummy hash when the account doesn't exist, so response times don't reveal which emails are registered. Changing a password requires the current one (or a Google sign in from the last 10 minutes).
 - The WhatsApp webhook rejects any request whose `X-Hub-Signature-256` doesn't match the raw body. Link codes are stored as a keyed hash, work once, and attempts are limited per number.
 - Every server action checks the session first, and every query is scoped to that user.
+- Deleting the account removes all of the user's rows (the relations to `User` cascade) and revokes the Google grant with Google's revoke endpoint, so no token outlives the account.
 - Push subscriptions are only accepted for the browsers' push services (the server sends requests to them), and signing out turns that device's notifications off, so a shared browser doesn't get the previous user's reminders. QStash deliveries must carry a valid signature, and the cron route requires `CRON_SECRET`.
 - The assistant's tool arguments are treated as untrusted input and validated on the server, and chat usage is rate-limited per user and globally.
 

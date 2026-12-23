@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { WarningIcon } from "@/components/icons";
 
@@ -11,6 +11,8 @@ export default function ConfirmDialog({
   confirmLabel,
   onConfirm,
   onCancel,
+  confirmDisabled = false,
+  children,
 }: {
   title: string;
   message: string;
@@ -18,12 +20,20 @@ export default function ConfirmDialog({
   confirmLabel?: string;
   onConfirm: () => void;
   onCancel: () => void;
+  /** Keeps the confirm button off until what `children` asks for is done. */
+  confirmDisabled?: boolean;
+  /** Below the message, e.g. a field to type a confirmation into. */
+  children?: ReactNode;
 }) {
   const t = useTranslations("board");
+  const dialogRef = useRef<HTMLDivElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    cancelRef.current?.focus();
+    // Cancel by default, unless something in `children` took focus (autoFocus).
+    if (!dialogRef.current?.contains(document.activeElement)) {
+      cancelRef.current?.focus();
+    }
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") onCancel();
     }
@@ -40,6 +50,7 @@ export default function ConfirmDialog({
       }}
     >
       <div
+        ref={dialogRef}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
@@ -57,6 +68,7 @@ export default function ConfirmDialog({
             <p className="text-sm text-zinc-500 dark:text-zinc-400">{message}</p>
           </div>
         </div>
+        {children}
         <div className="flex justify-end gap-2">
           <button
             ref={cancelRef}
@@ -69,7 +81,8 @@ export default function ConfirmDialog({
           <button
             type="button"
             onClick={onConfirm}
-            className="cursor-pointer rounded-full bg-red-600 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
+            disabled={confirmDisabled}
+            className="cursor-pointer rounded-full bg-red-600 px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
           >
             {confirmLabel ?? t("deleteNote")}
           </button>

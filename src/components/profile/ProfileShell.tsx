@@ -5,6 +5,7 @@ import { ChevronLeftIcon } from "@/components/icons";
 import { FOCUS_RING } from "@/components/focusRing";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import PageHeader from "@/components/PageHeader";
+import SiteFooter from "@/components/SiteFooter";
 import ThemeToggle from "@/components/ThemeToggle";
 
 /**
@@ -32,6 +33,7 @@ export default function ProfileShell({ signOut, children }: { signOut?: ReactNod
         </div>
       </PageHeader>
       <div className="flex flex-1 justify-center bg-zinc-50 px-4 py-10 dark:bg-black">{children}</div>
+      <SiteFooter className="bg-zinc-50 px-4 pb-6 dark:bg-black" />
     </div>
   );
 }
