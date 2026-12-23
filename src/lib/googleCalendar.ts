@@ -14,6 +14,8 @@ import { MINUTE_MS } from "@/lib/time";
  * Kept out of "use server" files: it takes an already-resolved `userId`.
  */
 const GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
+const GOOGLE_REVOKE_ENDPOINT = "https://oauth2.googleapis.com/revoke";
+const REVOKE_TIMEOUT_MS = 10_000;
 // Refresh a bit early so a token doesn't expire between the check and the call.
 const REFRESH_MARGIN_MS = MINUTE_MS;
 
@@ -168,5 +170,42 @@ export async function updateCalendarEvent(
     }
     console.error(`[google] couldn't update Calendar event ${googleEventId} of user ${userId}`, error);
     return "failed";
+  }
+}
+
+/**
+ * The token to revoke the app's access to the user's Google account with,
+ * read before the account is deleted (see `revokeGoogleToken`). The refresh
+ * token when there is one, since revoking it ends the whole grant; else the
+ * access token, which does the same only while it's still valid (an expired
+ * one gets a 400, logged by `revokeGoogleToken`). Null when the
+ * user never connected Google, or Google already revoked the tokens.
+ */
+export async function getRevocableGoogleToken(userId: string): Promise<string | null> {
+  const { refreshToken, accessToken } = await getGoogleTokens(userId);
+  return refreshToken ?? accessToken;
+}
+
+/**
+ * Revokes the app's access to a Google account, so it no longer shows among
+ * the account's connected apps. Best-effort: never throws, and a failure is
+ * logged (the user can still remove the access from their Google account).
+ */
+export async function revokeGoogleToken(userId: string, token: string): Promise<void> {
+  try {
+    const response = await fetch(GOOGLE_REVOKE_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ token }),
+      signal: AbortSignal.timeout(REVOKE_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      console.error(
+        `[google] couldn't revoke the access of user ${userId} (${response.status})`,
+        await response.text()
+      );
+    }
+  } catch (error) {
+    console.error(`[google] couldn't revoke the access of user ${userId}`, error);
   }
 }
