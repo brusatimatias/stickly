@@ -214,7 +214,8 @@
   },
   "metadata": {
     "description": "Tu semana como un tablero de notas adhesivas: arrastralas entre días, guardá borradores, sincronizá con Google Calendar y agregá recordatorios desde un chat o WhatsApp.",
-    "profileTitle": "Perfil"
+    "profileTitle": "Perfil",
+    "privacyTitle": "Política de privacidad"
   },
   "notifications": {
     "testTitle": "Stickly",
@@ -224,5 +225,9 @@
     "startsInHours": "{hours, plural, one {En # hora} other {En # horas}} · {time}",
     "digestTitle": "{count, plural, one {Hoy tenés # nota} other {Hoy tenés # notas}}",
     "digestMore": "y {count} más"
+  },
+  "legal": {
+    "backToApp": "Volver a Stickly",
+    "lastUpdated": "Última actualización: {date}"
   }
 }

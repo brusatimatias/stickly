@@ -214,7 +214,8 @@
   },
   "metadata": {
     "description": "Your week as a board of sticky notes: drag them between days, keep drafts, sync with Google Calendar and add reminders from a chat or WhatsApp.",
-    "profileTitle": "Profile"
+    "profileTitle": "Profile",
+    "privacyTitle": "Privacy policy"
   },
   "notifications": {
     "testTitle": "Stickly",
@@ -224,5 +225,9 @@
     "startsInHours": "{hours, plural, one {In # hour} other {In # hours}} · {time}",
     "digestTitle": "{count, plural, one {# note today} other {# notes today}}",
     "digestMore": "and {count} more"
+  },
+  "legal": {
+    "backToApp": "Back to Stickly",
+    "lastUpdated": "Last updated: {date}"
   }
 }
