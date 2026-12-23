@@ -5,6 +5,7 @@ import { FOCUS_RING } from "@/components/focusRing";
 import { ChevronLeftIcon } from "@/components/icons";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import PageHeader from "@/components/PageHeader";
+import SiteFooter from "@/components/SiteFooter";
 import ThemeToggle from "@/components/ThemeToggle";
 import { dayToDate } from "@/lib/datetime";
 
@@ -54,6 +55,7 @@ export default async function LegalShell({
           {children}
         </article>
       </main>
+      <SiteFooter className="bg-zinc-50 px-4 pb-6 dark:bg-black" />
     </div>
   );
 }

@@ -5,6 +5,7 @@ import CredentialsSignInForm from "@/components/auth/CredentialsSignInForm";
 import FeatureList from "@/components/auth/FeatureList";
 import FoldedCorner from "@/components/board/FoldedCorner";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
+import SiteFooter from "@/components/SiteFooter";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const STICKER_PALETTE = [
@@ -143,6 +144,9 @@ export default async function SignInScreen() {
 
         <CredentialsSignInForm />
       </div>
+
+      {/* In the bottom padding, over the stickers. */}
+      <SiteFooter floating className="absolute inset-x-0 bottom-4 z-10 flex justify-center px-4" />
     </div>
   );
 }

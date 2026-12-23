@@ -230,5 +230,11 @@
   "legal": {
     "backToApp": "Back to Stickly",
     "lastUpdated": "Last updated: {date}"
+  },
+  "footer": {
+    "label": "Site links",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
   }
 }
