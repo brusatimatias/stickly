@@ -27,7 +27,7 @@ export default async function ProfilePage({
   }
 
   const [user, { password: passwordParam }] = await Promise.all([
-    prisma.user.findUniqueOrThrow({
+    prisma.user.findUnique({
       where: { id: session.user.id },
       select: {
         name: true,
@@ -44,6 +44,10 @@ export default async function ProfilePage({
     }),
     searchParams,
   ]);
+  // The session outlived its user (deleted from another device).
+  if (!user) {
+    redirect("/");
+  }
   const botNumber = process.env.WHATSAPP_DISPLAY_NUMBER;
   const vapidPublicKey = getVapidPublicKey();
 

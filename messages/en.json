@@ -140,6 +140,15 @@
       "digestTimeLabel": "Summary time",
       "settingsHint": "They apply to all your devices with notifications on. Notes without a time show up in the summary.",
       "settingsSaved": "Saved"
+    },
+    "deleteAccount": {
+      "title": "Delete account",
+      "hint": "Deletes your account and all your notes for good. Events already synced to Google Calendar stay in your calendar.",
+      "delete": "Delete account",
+      "confirmTitle": "Delete your account?",
+      "confirmMessage": "Your notes, settings and linked devices are deleted, and Stickly loses access to your Google account. This can't be undone.",
+      "emailLabel": "Type your email ({email}) to confirm",
+      "confirm": "Delete for good"
     }
   },
   "errors": {
@@ -178,7 +187,8 @@
     "INVALID_PUSH_SUBSCRIPTION": "This browser handed over an invalid subscription. Try again, or with another browser.",
     "PUSH_SUBSCRIPTION_NOT_FOUND": "This device is no longer subscribed. Turn notifications on again.",
     "PUSH_SEND_FAILED": "The notification couldn't be sent. Try again in a while.",
-    "INVALID_REMINDER_SETTINGS": "Those settings aren't valid."
+    "INVALID_REMINDER_SETTINGS": "Those settings aren't valid.",
+    "EMAIL_CONFIRMATION_MISMATCH": "The email doesn't match your account's"
   },
   "chat": {
     "title": "Assistant",

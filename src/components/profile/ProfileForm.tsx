@@ -1,6 +1,7 @@
 "use client";
 
 import AvatarSection from "@/components/profile/AvatarSection";
+import DeleteAccountSection from "@/components/profile/DeleteAccountSection";
 import InstallApp from "@/components/profile/InstallApp";
 import NameSection from "@/components/profile/NameSection";
 import NotificationSettings from "@/components/profile/NotificationSettings";
@@ -53,6 +54,7 @@ export default function ProfileForm({
           recentGoogleSignIn={recentGoogleSignIn}
           openPasswordForm={openPasswordForm}
         />
+        <DeleteAccountSection email={email} />
       </div>
 
       <div className="flex flex-col gap-6">

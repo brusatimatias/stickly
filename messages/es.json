@@ -140,6 +140,15 @@
       "digestTimeLabel": "Hora del resumen",
       "settingsHint": "Valen para todos tus dispositivos con las notificaciones activadas. Las notas sin hora aparecen en el resumen.",
       "settingsSaved": "Guardado"
+    },
+    "deleteAccount": {
+      "title": "Eliminar cuenta",
+      "hint": "Elimina tu cuenta y todas tus notas para siempre. Los eventos ya sincronizados con Google Calendar quedan en tu calendario.",
+      "delete": "Eliminar cuenta",
+      "confirmTitle": "¿Eliminar tu cuenta?",
+      "confirmMessage": "Se borran tus notas, tu configuración y tus dispositivos vinculados, y Stickly pierde el acceso a tu cuenta de Google. No se puede deshacer.",
+      "emailLabel": "Escribí tu email ({email}) para confirmar",
+      "confirm": "Eliminar para siempre"
     }
   },
   "errors": {
@@ -178,7 +187,8 @@
     "INVALID_PUSH_SUBSCRIPTION": "Este navegador entregó una suscripción inválida. Probá de nuevo o con otro navegador.",
     "PUSH_SUBSCRIPTION_NOT_FOUND": "Este dispositivo ya no está suscripto. Activá las notificaciones de nuevo.",
     "PUSH_SEND_FAILED": "No se pudo enviar la notificación. Probá de nuevo en un rato.",
-    "INVALID_REMINDER_SETTINGS": "Esa configuración no es válida."
+    "INVALID_REMINDER_SETTINGS": "Esa configuración no es válida.",
+    "EMAIL_CONFIRMATION_MISMATCH": "El email no coincide con el de tu cuenta"
   },
   "chat": {
     "title": "Asistente",
